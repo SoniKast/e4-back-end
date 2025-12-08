@@ -12,7 +12,7 @@ export class ProjetService {
         client: true,
         interventions: {
           include: {
-            salarie: true,
+            materiel: true,
           },
         },
       },
@@ -26,7 +26,7 @@ export class ProjetService {
         client: true,
         interventions: {
           include: {
-            salarie: true,
+            materiel: true,
           },
         },
       },
@@ -44,7 +44,7 @@ export class ProjetService {
         client: true,
         interventions: {
           include: {
-            salarie: true,
+            materiel: true,
           },
         },
       },
@@ -69,7 +69,7 @@ export class ProjetService {
         client: true,
         interventions: {
           include: {
-            salarie: true,
+            materiel: true,
           },
         },
       },
@@ -82,7 +82,7 @@ export class ProjetService {
       include: {
         interventions: {
           include: {
-            salarie: true,
+            materiel: true,
           },
         },
       },
@@ -106,7 +106,7 @@ export class ProjetService {
     const interventions = await this.prisma.intervention.findMany({
       where: { projetId },
       include: {
-        salarie: true,
+        materiel: true,
       },
     });
 

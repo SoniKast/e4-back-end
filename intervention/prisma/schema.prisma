@@ -14,11 +14,10 @@ model Intervention {
   date       DateTime
   duree      Int
   projetId   Int
-  salarieId  Int
+  salarieId  Int // Référence gérée via gRPC, pas de FK dans la DB
   materielId Int
 
   projet   Projet   @relation(fields: [projetId], references: [id], onDelete: Cascade)
-  salarie  Salarie  @relation(fields: [salarieId], references: [id], onDelete: Cascade)
   materiel Materiel @relation(fields: [materielId], references: [id], onDelete: Cascade)
 
   @@map("interventions")
@@ -44,14 +43,7 @@ model Client {
   @@map("clients")
 }
 
-model Salarie {
-  id            Int            @id @default(autoincrement())
-  nom           String
-  prenom        String
-  interventions Intervention[]
-
-  @@map("salaries")
-}
+// Model Salarie supprimé - géré par le service salarie via gRPC
 
 model Materiel {
   id            Int            @id @default(autoincrement())
