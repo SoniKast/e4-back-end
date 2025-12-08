@@ -33,10 +33,11 @@ export class ProjetService {
     });
   }
 
-  async create(data: { nom: string; clientId: number }): Promise<Projet> {
+  async create(data: { nom: string; dureeTotale: number; clientId?: number }): Promise<Projet> {
     return this.prisma.projet.create({
       data: {
         nom: data.nom,
+        dureeTotale: data.dureeTotale,
         clientId: data.clientId
       },
       include: {

@@ -43,7 +43,7 @@ export default function CreateProjet() {
             const projetData = {
                 nom: formData.nom,
                 dureeTotale: parseInt(formData.dureeTotale),
-                clientId: formData.clientId ? parseInt(formData.clientId) : null
+                clientId: formData.clientId ? parseInt(formData.clientId) : undefined
             };
 
             await apiService.createProjet(projetData);

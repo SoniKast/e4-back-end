@@ -58,7 +58,7 @@ export default function CreateClient() {
 
                 <div>
                     <label htmlFor="adresse" className="block text-sm font-medium text-gray-700 mb-1">
-                        Adresse
+                        Adresse *
                     </label>
                     <textarea
                         id="adresse"
@@ -81,8 +81,8 @@ export default function CreateClient() {
 
                 {message && (
                     <div className={`mt-4 p-3 rounded-md ${message.includes('Erreur')
-                            ? 'bg-red-100 text-red-700 border border-red-300'
-                            : 'bg-green-100 text-green-700 border border-green-300'
+                        ? 'bg-red-100 text-red-700 border border-red-300'
+                        : 'bg-green-100 text-green-700 border border-green-300'
                         }`}>
                         {message}
                     </div>

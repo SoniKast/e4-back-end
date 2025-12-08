@@ -15,8 +15,7 @@ message GetSalarieRequest {
 }
 
 message GetSalariesRequest {
-  int32 page = 1;
-  int32 limit = 2;
+  // Pas de paramètres de pagination
 }
 
 message CreateSalarieRequest {

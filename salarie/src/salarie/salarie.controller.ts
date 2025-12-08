@@ -7,8 +7,7 @@ interface GetSalarieRequest {
 }
 
 interface GetSalariesRequest {
-  page: number;
-  limit: number;
+  // Pas de paramètres de pagination
 }
 
 interface CreateSalarieRequest {
@@ -41,9 +40,7 @@ export class SalarieController {
 
   @GrpcMethod('SalarieService', 'GetSalaries')
   async getSalaries(data: GetSalariesRequest) {
-    const page = data.page || 1;
-    const limit = data.limit || 10;
-    return await this.salarieService.findAll(page, limit);
+    return await this.salarieService.findAll();
   }
 
   @GrpcMethod('SalarieService', 'CreateSalarie')

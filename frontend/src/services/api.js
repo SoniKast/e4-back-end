@@ -95,10 +95,30 @@ export const apiService = {
         }
 
         if (!response.ok) {
-            throw new Error(`Erreur HTTP: ${response.status}`);
+            let errorData = {};
+            try {
+                const text = await response.text();
+                if (text) {
+                    errorData = JSON.parse(text);
+                }
+            } catch (parseError) {
+                console.warn('Erreur lors du parsing de la réponse d\'erreur:', parseError);
+            }
+            throw new Error(errorData.message || `Erreur HTTP: ${response.status}`);
         }
 
-        return response.json();
+        // Vérifier si la réponse a du contenu avant de parser
+        const text = await response.text();
+        if (!text) {
+            return {};
+        }
+
+        try {
+            return JSON.parse(text);
+        } catch (parseError) {
+            console.error('Erreur lors du parsing JSON:', parseError, 'Contenu:', text);
+            throw new Error('Réponse invalide du serveur');
+        }
     },
 
     // Interventions
@@ -120,7 +140,15 @@ export const apiService = {
 
     // Salariés
     async getSalaries() {
-        return this.authFetch("http://localhost:5000/api/salaries");
+        const response = await this.authFetch("http://localhost:5000/api/salaries");
+        // S'assurer que nous retournons toujours un tableau
+        if (Array.isArray(response)) {
+            return response;
+        } else if (response && Array.isArray(response.salaries)) {
+            return response.salaries;
+        } else {
+            return [];
+        }
     },
 
     async createSalarie(salarieData) {

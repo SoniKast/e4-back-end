@@ -3,10 +3,25 @@ import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import helmet from 'helmet';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+import { PrismaService } from './prisma.service'; // Import PrismaService
 declare const module: any;
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  // Get PrismaService instance
+  const prismaService = app.get(PrismaService);
+
+  // Create default roles if they don't exist
+  const rolesToCreate = ['ADMIN', 'MANAGER', 'TECHNICIAN'];
+  for (const roleName of rolesToCreate) {
+    await prismaService.role.upsert({
+      where: { name: roleName },
+      update: {},
+      create: { name: roleName, description: `Role for ${roleName}` },
+    });
+  }
+  console.log('Default roles ensured.');
 
   // Security middleware
   app.use(helmet());

@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, Length, IsInt, IsPositive } from 'class-validator';
+import { IsString, IsNotEmpty, Length, IsInt, IsPositive, IsOptional } from 'class-validator';
 
 export class CreateProjetDto {
   @IsString()
@@ -8,5 +8,10 @@ export class CreateProjetDto {
 
   @IsInt()
   @IsPositive()
-  clientId: number;
+  dureeTotale: number;
+
+  @IsOptional()
+  @IsInt()
+  @IsPositive()
+  clientId?: number;
 }

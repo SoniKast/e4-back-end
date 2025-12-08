@@ -19,13 +19,9 @@ export class SalarieService {
     return salarie || null;
   }
 
-  async findAll(page: number = 1, limit: number = 10): Promise<{ salaries: Salarie[], total: number }> {
-    const startIndex = (page - 1) * limit;
-    const endIndex = startIndex + limit;
-    const paginatedSalaries = this.salaries.slice(startIndex, endIndex);
-    
+  async findAll(): Promise<{ salaries: Salarie[], total: number }> {
     return {
-      salaries: paginatedSalaries,
+      salaries: this.salaries,
       total: this.salaries.length,
     };
   }

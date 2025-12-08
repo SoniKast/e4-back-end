@@ -1,27 +1,28 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
-import { Client, ClientGrpc } from '@nestjs/microservices';
+import { Client } from '@nestjs/microservices';
+import type { ClientGrpc } from '@nestjs/microservices';
 import { Transport } from '@nestjs/microservices';
 import { join } from 'path';
 
-interface SalarieResponse {
+export interface SalarieResponse {
   id: number;
   nom: string;
   prenom: string;
 }
 
-interface GetSalariesResponse {
+export interface GetSalariesResponse {
   salaries: SalarieResponse[];
   total: number;
 }
 
-interface DeleteSalarieResponse {
+export interface DeleteSalarieResponse {
   success: boolean;
   message: string;
 }
 
 interface SalarieGrpcService {
   getSalarie(data: { id: number }): Promise<SalarieResponse>;
-  getSalaries(data: { page?: number; limit?: number }): Promise<GetSalariesResponse>;
+  getSalaries(data: {}): Promise<GetSalariesResponse>;
   createSalarie(data: { nom: string; prenom: string }): Promise<SalarieResponse>;
   updateSalarie(data: { id: number; nom: string; prenom: string }): Promise<SalarieResponse>;
   deleteSalarie(data: { id: number }): Promise<DeleteSalarieResponse>;
@@ -53,9 +54,9 @@ export class SalarieGrpcClient implements OnModuleInit {
     }
   }
 
-  async getSalaries(page: number = 1, limit: number = 10): Promise<GetSalariesResponse> {
+  async getSalaries(): Promise<GetSalariesResponse> {
     try {
-      return await this.salarieService.getSalaries({ page, limit });
+      return await this.salarieService.getSalaries({});
     } catch (error) {
       throw new Error(`Erreur lors de la récupération des salariés: ${error.message}`);
     }

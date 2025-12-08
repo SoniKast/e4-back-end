@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   nginx:
     image: nginx:alpine
@@ -35,6 +33,7 @@ services:
       - salarie-service
     networks:
       - app-network
+    restart: unless-stopped
 
   salarie-service:
     build: ./salarie
@@ -46,6 +45,7 @@ services:
       - db
     networks:
       - app-network
+    restart: unless-stopped
 
   db:
     image: postgres:15
@@ -53,13 +53,22 @@ services:
       - POSTGRES_USER=user
       - POSTGRES_PASSWORD=password
       - POSTGRES_DB=e4db
+    ports:
+      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
       - app-network
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U user -d e4db" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
   postgres_data:
+
 
 networks:
   app-network:
