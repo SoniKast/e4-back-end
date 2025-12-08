@@ -1,0 +1,11 @@
+**/node_modules
+**/.next
+**/build
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
+*.log
+dist
+nginx
+.git
